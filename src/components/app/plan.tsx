@@ -92,6 +92,9 @@ export function usePlan() {
   return v;
 }
 
+/** Premium price in US dollars, shown next to the tenge price (payment is in tenge via Kaspi). */
+export const PREMIUM_USD = "$3.99";
+
 export function formatTenge(n: number) {
   return `${n.toLocaleString("ru-RU")} ₸`;
 }
@@ -112,7 +115,7 @@ function UpgradeDialog({ open, onOpenChange, plan }: { open: boolean; onOpenChan
           </DialogDescription>
         </DialogHeader>
         <p className="text-[15px]">
-          {t("Premium: {month} per month.", { month: formatTenge(plan?.price_month ?? 1990) })}
+          {t("Premium: {month} per month.", { month: `${formatTenge(plan?.price_month ?? 1990)} (${PREMIUM_USD})` })}
         </p>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>

@@ -799,4 +799,6 @@ export const RU: Record<string, string | string[]> = {
   "Simplified mode: no AI key is configured, so a built-in rule-based mode runs on the server. Results are labeled “Simplified mode”.": "Упрощённый режим: ключ ИИ не настроен, поэтому на сервере работает встроенный режим по правилам. Результаты помечены «Упрощённый режим».",
   "It says «Simplified mode»": "Написано «Упрощённый режим»",
   "In simplified mode, your text is processed by DYBYSTA's own server code and is not sent to any AI provider. Voice is transcribed by your browser's speech service.": "В упрощённом режиме ваш текст обрабатывает сервер DYBYSTA и никуда не отправляет. Речь распознаёт сервис вашего браузера.",
+  "per month · paid in tenge": "в месяц · оплата в тенге",
+  "Approximate price in US dollars. Payment is made in tenge.": "Примерная цена в долларах США. Оплата — в тенге.",
 };

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatTenge, usePlan } from "@/components/app/plan";
+import { formatTenge, PREMIUM_USD, usePlan } from "@/components/app/plan";
 import { PageHeader } from "@/components/items/meta";
 import { fmt } from "@/lib/dates";
 import { useT } from "@/lib/i18n/provider";
@@ -190,6 +190,7 @@ export default function PricingPage() {
         <div className="flex flex-col rounded-3xl border bg-card p-6">
           <p className="text-[15px] font-medium text-muted-foreground">{t("Free")}</p>
           <p className="mt-1 text-4xl font-semibold tracking-tight">0 ₸</p>
+          <p className="mt-1 text-[14.5px] text-muted-foreground">$0</p>
           <ul className="mt-6 grid gap-3">
             <Feature>{t("{n} AI actions a month (voice or text)", { n: plan.limit })}</Feature>
             <Feature>{t("Tasks, reminders, notes, ideas and calendar")}</Feature>
@@ -211,6 +212,9 @@ export default function PricingPage() {
           <p className="mt-3 text-4xl font-semibold tracking-tight">
             {formatTenge(plan.price_month)}
             <span className="text-[16px] font-normal text-muted-foreground"> / {t("month")}</span>
+          </p>
+          <p className="mt-1 text-[14.5px] text-muted-foreground">
+            {PREMIUM_USD} {t("per month · paid in tenge")}
           </p>
           <ul className="mt-6 grid gap-3">
             <Feature>{t("Unlimited AI and voice")}</Feature>
