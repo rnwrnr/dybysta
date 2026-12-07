@@ -57,8 +57,8 @@ export default function AdminPage() {
   const [loading, setLoading] = React.useState(true);
   const [busyId, setBusyId] = React.useState<string | null>(null);
   const [grantEmail, setGrantEmail] = React.useState("");
-  const [grantDays, setGrantDays] = React.useState("365");
-  const [settings, setSettings] = React.useState({ kaspi_phone: "", kaspi_name: "", kaspi_link: "", price_month: "", price_year: "", free_ai_limit: "" });
+  const [grantDays, setGrantDays] = React.useState("60");
+  const [settings, setSettings] = React.useState({ kaspi_phone: "", kaspi_name: "", kaspi_link: "", price_month: "", free_ai_limit: "" });
 
   const load = React.useCallback(async () => {
     if (!sb) return;
@@ -81,7 +81,6 @@ export default function AdminPage() {
         kaspi_name: plan.kaspi_name,
         kaspi_link: plan.kaspi_link,
         price_month: String(plan.price_month),
-        price_year: String(plan.price_year),
         free_ai_limit: String(plan.limit),
       });
   }, [plan]);
@@ -184,7 +183,7 @@ export default function AdminPage() {
               </div>
             </div>
           ))}
-          <p className="text-[13px] text-muted-foreground">{t("Check your Kaspi history for a transfer with this amount and name, then approve. Premium is extended by 30 or 365 days.")}</p>
+          <p className="text-[13px] text-muted-foreground">{t("Check your Kaspi history for a transfer with this amount and name, then approve. Premium is extended by 30 days.")}</p>
         </CardContent>
       </Card>
 
@@ -209,8 +208,8 @@ export default function AdminPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="30">{t("1 month")}</SelectItem>
-                    <SelectItem value="365">{t("1 year")}</SelectItem>
-                    <SelectItem value="3650">{t("10 years")}</SelectItem>
+                    <SelectItem value="60">{t("2 months")}</SelectItem>
+                    <SelectItem value="90">{t("3 months")}</SelectItem>
                     <SelectItem value="0">{t("Remove Premium")}</SelectItem>
                   </SelectContent>
                 </Select>
@@ -233,7 +232,6 @@ export default function AdminPage() {
                   ["kaspi_name", "Recipient name (as in Kaspi)", "Sezim S."],
                   ["kaspi_link", "Kaspi payment link (optional)", "https://pay.kaspi.kz/..."],
                   ["price_month", "Premium price per month (₸)", "1990"],
-                  ["price_year", "Premium price per year (₸)", "17990"],
                   ["free_ai_limit", "Free AI actions per month", "60"],
                 ] as const
               ).map(([key, label, ph]) => (

@@ -709,4 +709,8 @@ export const RU: Record<string, string | string[]> = {
   "month": "месяц",
   "year": "год",
   "{n} AI actions a month (voice or text)": "{n} ИИ-действий в месяц (голос или текст)",
+  "Premium: {month} per month.": "Премиум: {month} в месяц.",
+  "2 months": "2 месяца",
+  "3 months": "3 месяца",
+  "Check your Kaspi history for a transfer with this amount and name, then approve. Premium is extended by 30 days.": "Найдите в истории Kaspi перевод с этой суммой и именем, затем подтвердите. Премиум продлевается на 30 дней.",
 };

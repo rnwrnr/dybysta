@@ -22,7 +22,8 @@ function Feature({ children, off }: { children: React.ReactNode; off?: boolean }
   );
 }
 
-function PayDialog({ open, onOpenChange, period }: { open: boolean; onOpenChange: (o: boolean) => void; period: "month" | "year" }) {
+/** Premium is sold monthly only (student project, runs until the end of the course). */
+function PayDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { plan, refresh } = usePlan();
   const { t } = useT();
   const [name, setName] = React.useState("");
@@ -30,13 +31,13 @@ function PayDialog({ open, onOpenChange, period }: { open: boolean; onOpenChange
   const [busy, setBusy] = React.useState(false);
   const [sent, setSent] = React.useState(false);
   if (!plan) return null;
-  const amount = period === "year" ? plan.price_year : plan.price_month;
+  const amount = plan.price_month;
   const hasDetails = Boolean(plan.kaspi_phone || plan.kaspi_link);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    const { error } = await getSupabaseBrowser().rpc("submit_payment_request", { p_plan: period, p_payer_name: name, p_payer_phone: phone });
+    const { error } = await getSupabaseBrowser().rpc("submit_payment_request", { p_plan: "month", p_payer_name: name, p_payer_phone: phone });
     setBusy(false);
     if (error) return toast.error(/too many/i.test(error.message) ? t("You already have payment requests waiting for confirmation.") : error.message);
     setSent(true);
@@ -66,7 +67,7 @@ function PayDialog({ open, onOpenChange, period }: { open: boolean; onOpenChange
             <DialogHeader>
               <DialogTitle>{t("Pay with Kaspi")}</DialogTitle>
               <DialogDescription>
-                {t("Premium for {period} — {amount}", { period: period === "year" ? t("1 year") : t("1 month"), amount: formatTenge(amount) })}
+                {t("Premium for {period} — {amount}", { period: t("1 month"), amount: formatTenge(amount) })}
               </DialogDescription>
             </DialogHeader>
             {!hasDetails ? (
@@ -137,7 +138,6 @@ function PayDialog({ open, onOpenChange, period }: { open: boolean; onOpenChange
 export default function PricingPage() {
   const { plan } = usePlan();
   const { t, lang } = useT();
-  const [period, setPeriod] = React.useState<"month" | "year">("month");
   const [payOpen, setPayOpen] = React.useState(false);
 
   if (!plan)
@@ -149,7 +149,6 @@ export default function PricingPage() {
 
   const premium = plan.plan === "premium";
   const pct = Math.min(100, Math.round((plan.used / Math.max(1, plan.limit)) * 100));
-  const yearSaving = Math.max(0, plan.price_month * 12 - plan.price_year);
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -209,23 +208,10 @@ export default function PricingPage() {
           <p className="flex items-center gap-1.5 text-[15px] font-medium text-sand-700">
             <Crown className="size-4" /> {t("Premium")}
           </p>
-          <div className="mt-2 inline-flex w-fit rounded-lg bg-muted p-0.5 text-[14px]">
-            {(["month", "year"] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setPeriod(p)}
-                className={cn("rounded-md px-3 py-1 font-medium transition-all", period === p ? "bg-card shadow-sm" : "text-muted-foreground")}
-              >
-                {p === "month" ? t("Monthly") : t("Yearly")}
-              </button>
-            ))}
-          </div>
           <p className="mt-3 text-4xl font-semibold tracking-tight">
-            {formatTenge(period === "year" ? plan.price_year : plan.price_month)}
-            <span className="text-[16px] font-normal text-muted-foreground"> / {period === "year" ? t("year") : t("month")}</span>
+            {formatTenge(plan.price_month)}
+            <span className="text-[16px] font-normal text-muted-foreground"> / {t("month")}</span>
           </p>
-          {period === "year" && yearSaving > 0 && <p className="mt-1 text-[14.5px] text-sand-700">{t("You save {amount}", { amount: formatTenge(yearSaving) })}</p>}
           <ul className="mt-6 grid gap-3">
             <Feature>{t("Unlimited AI and voice")}</Feature>
             <Feature>{t("JARVIS commands: create, edit, move and organize by voice")}</Feature>
@@ -238,7 +224,7 @@ export default function PricingPage() {
           <p className="mt-2 text-center text-[13px] text-muted-foreground">{t("Payment by Kaspi transfer · activated after confirmation")}</p>
         </div>
       </div>
-      <PayDialog open={payOpen} onOpenChange={setPayOpen} period={period} />
+      <PayDialog open={payOpen} onOpenChange={setPayOpen} />
     </div>
   );
 }

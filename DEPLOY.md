@@ -38,7 +38,7 @@ Skip this for a pure demo: without Supabase every visitor gets a private demo st
    `insert into public.app_admins (email) values ('you@example.com');`
 3. Reload the site: **Admin** appears in the sidebar. Fill in **Kaspi phone number** and **Recipient name**, then **Save**.
 4. Customers: **Premium** → **Get Premium** → transfer via Kaspi → **I've paid**. You: **Admin** → check Kaspi → **Approve**.
-5. Free Premium (teacher, testers): **Admin** → **Give Premium for free** → their email → 1 year.
+5. Free Premium (teacher, testers): **Admin** → **Give Premium for free** → their email → 2 months (covers the course until the end of January).
 
 ## 6. Accepting customers today
 - **Sign-ups**: with Supabase configured, anyone can create an account on the live site.

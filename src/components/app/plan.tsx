@@ -112,7 +112,7 @@ function UpgradeDialog({ open, onOpenChange, plan }: { open: boolean; onOpenChan
           </DialogDescription>
         </DialogHeader>
         <p className="text-[15px]">
-          {t("Premium: {month} per month or {year} per year.", { month: formatTenge(plan?.price_month ?? 1990), year: formatTenge(plan?.price_year ?? 17990) })}
+          {t("Premium: {month} per month.", { month: formatTenge(plan?.price_month ?? 1990) })}
         </p>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
