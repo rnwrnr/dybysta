@@ -25,7 +25,7 @@ export function heuristicAgent(
   const findCat = (name: string) => categories.find((c) => c.name.toLowerCase() === name.toLowerCase());
 
   // --- category / folder commands -------------------------------------------------
-  let m = t.match(/(?:create|add|make|new)\s+(?:a\s+)?(?:new\s+)?(?:category|folder)\s+(?:called\s+|named\s+)?(.+)/i) ?? t.match(/(?:созда[йт]\w*|добав\w*|сдела\w*)\s+(?:нов\w+\s+)?(?:категори\w+|папк\w+)\s+(?:под названием\s+|с названием\s+)?(.+)/i) ?? t.match(/(.+?)\s+(?:деген\s+)?(?:санат|категория|папка)\w*\s+(?:жаса|құр|қос)/i);
+  let m = t.match(/(?:create|add|make|new)\s+(?:a\s+)?(?:new\s+)?(?:category|folder)\s+(?:called\s+|named\s+)?(.+)/i) ?? t.match(/(?:созда[йт]\w*|добав\w*|сдела\w*)\s+(?:нов\w+\s+)?(?:категори\w+|папк\w+)\s+(?:под названием\s+|с названием\s+)?(.+)/i);
   if (m) {
     const name = cap(clean(m[1]));
     if (findCat(name)) return { reply: M('Category "{name}" already exists.', { name }), actions: [] };
@@ -48,13 +48,13 @@ export function heuristicAgent(
   // --- editing the item that is open --------------------------------------------
   if (focus) {
     const table = ({ task: "tasks", note: "notes", reminder: "reminders", idea: "ideas", event: "events" } as const)[focus.type];
-    if (/^(delete|remove) (this|it)\b|^удали (это|её|его)|^өшір/i.test(low)) return { reply: M("Deleted."), actions: [{ op: "delete", table, id: focus.id }] };
-    if (focus.type === "task" && /\b(done|finished|complete)\b|выполн|готово|сделал|орындалды|бітті/i.test(low))
+    if (/^(delete|remove) (this|it)\b|^удали (это|её|его)/i.test(low)) return { reply: M("Deleted."), actions: [{ op: "delete", table, id: focus.id }] };
+    if (focus.type === "task" && /\b(done|finished|complete)\b|выполн|готово|сделал/i.test(low))
       return { reply: M("Marked as done."), actions: [{ op: "update", table, id: focus.id, data: { status: "done" } }] };
     const rn = t.match(/^(?:rename(?: it)? to|change (?:the )?title to|переименуй(?: в)?|назови)\s+(.+)/i);
     if (rn) return { reply: M("Title updated."), actions: [{ op: "update", table, id: focus.id, data: { title: cap(clean(rn[1])) } }] };
     // Otherwise append the dictated text.
-    const addition = cap(t.replace(/^(add|append|also|добавь|допиши|ещё|қос)\s*[:,-]?\s*/i, ""));
+    const addition = cap(t.replace(/^(add|append|also|добавь|допиши|ещё)\s*[:,-]?\s*/i, ""));
     const note = ctx.notes.find((n) => n.id === focus.id);
     const task = ctx.tasks.find((x) => x.id === focus.id);
     const idea = ctx.ideas.find((x) => x.id === focus.id);
@@ -64,7 +64,7 @@ export function heuristicAgent(
   }
 
   // --- questions → answer from saved data -----------------------------------------
-  if (/\?\s*$/.test(t) || /^(what|which|when|where|how|do i|did i|show|list|что|какие|какая|когда|где|сколько|покажи|не|қандай|қашан|қайда|қанша)\b/i.test(low)) {
+  if (/\?\s*$/.test(t) || /^(what|which|when|where|how|do i|did i|show|list|что|какие|какая|когда|где|сколько|покажи)\b/i.test(low)) {
     const a = heuristicAssistant(t, ctx, lang);
     return { reply: a.answer, actions: [] };
   }

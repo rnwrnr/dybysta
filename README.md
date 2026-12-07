@@ -20,12 +20,12 @@ Open http://localhost:3000.
 | --- | --- |
 | No keys | **Demo mode.** Enter with just a name; data lives in `localStorage` (seeded with sample items); AI uses the built-in parser and is labeled **Simulated AI**. |
 | Supabase keys | Real email/password accounts; data stored in Postgres with Row Level Security. |
-| `OPENAI_API_KEY` | Live JARVIS agent (executes commands, auto-saves and auto-organizes), mixed Kazakh/Russian/English voice transcription, assistant and daily overview (default model `gpt-4o-mini`, set `OPENAI_MODEL` to change). Falls back to the offline parser, clearly labeled, if the API fails. |
+| `OPENAI_API_KEY` | Live JARVIS agent (executes commands, auto-saves and auto-organizes), mixed Russian/English voice transcription, assistant and daily overview (default model `gpt-4o-mini`, set `OPENAI_MODEL` to change). Falls back to the offline parser, clearly labeled, if the API fails. |
 
 ### Supabase setup
 
 1. Create a project at supabase.com.
-2. Run `supabase/migrations/0001_init.sql`, `0002_russian_ui.sql` and `0003_kazakh_voice.sql` in order in the SQL editor (or `supabase db push`).
+2. Run `supabase/migrations/0001_init.sql`, `0002_russian_ui.sql`, `0003_voice_language.sql` and `0004_grants.sql` in order (or just `supabase/setup.sql`) in the SQL editor (or `supabase db push`).
 3. Put the project URL and anon key in `.env.local`.
 4. In Auth → URL configuration, add `http://localhost:3000/auth/callback` (and your production URL) as a redirect URL for email confirmation.
 
@@ -46,7 +46,7 @@ The migration creates `profiles`, `user_preferences`, `categories`, `tasks`, `re
 
 ## Languages (English / Русский)
 
-- The whole interface is available in English and Russian. Switch it in the sidebar (EN / RU) or in **Settings → Language**. The choice is saved to your preferences and a cookie. On first visit, the language is detected from the browser (Russian and Kazakh browsers get Russian).
+- The whole interface is available in English and Russian. Switch it in the sidebar (EN / RU) or in **Settings → Language**. The choice is saved to your preferences and a cookie. On first visit, the language is detected from the browser (Russian-language browsers get Russian).
 - Dates use Russian formatting ("Завтра, 15:00").
 - The simulated AI (capture explanations, assistant, daily overview) answers in Russian. With OpenAI, explanations follow the interface language. The assistant follows **AI response language** in Settings, which defaults to the language of your question.
 - New Russian-language accounts and demo sessions get Russian category names and sample data.

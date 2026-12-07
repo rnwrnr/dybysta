@@ -65,6 +65,10 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     try {
       setError(null);
       const snap = await backend.load();
+      // Only English and Russian voice input are offered; older saved values fall back to Russian.
+      if (snap.preferences.voice_language !== "en-US" && snap.preferences.voice_language !== "ru-RU") {
+        snap.preferences = { ...snap.preferences, voice_language: "ru-RU" };
+      }
       setData(snap);
     } catch (e) {
       setError(e instanceof Error ? e.message : tRef.current("Could not load your data."));

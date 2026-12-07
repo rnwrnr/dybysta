@@ -28,7 +28,7 @@ Skip this for a pure demo: without Supabase every visitor gets a private demo st
 
 ## 4. Check before the presentation
 - Open the site on a phone and a laptop. The microphone only works on **HTTPS** (Vercel gives you that) and in Chrome, Edge or Safari.
-- Allow the microphone, say: "Ертең сағат 3-те профессорға позвонить ету керек, и создай категорию Entertainment".
+- Allow the microphone, say: "Завтра в 3 позвонить профессору, и создай категорию Entertainment".
 - Open a note → **Change by voice** → "add: …".
 - Switch EN / RU in the sidebar.
 

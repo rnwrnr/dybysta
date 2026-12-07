@@ -37,7 +37,6 @@ export function LanguageToggle({ value, onChange }: { value: VoiceLanguage; onCh
   const opts: { v: VoiceLanguage; label: string; full: string }[] = [
     { v: "en-US", label: "EN", full: "English" },
     { v: "ru-RU", label: "RU", full: "Русский" },
-    { v: "kk-KZ", label: "KZ", full: "Қазақша" },
   ];
   return (
     <div role="radiogroup" aria-label={t("Voice language")} className="inline-flex h-7 items-center rounded-md bg-muted p-0.5">

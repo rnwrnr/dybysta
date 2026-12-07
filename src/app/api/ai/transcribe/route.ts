@@ -6,9 +6,9 @@ import { isOpenAIConfigured, shortError, transcribeModels } from "@/lib/ai/opena
 export const maxDuration = 60;
 
 const PROMPT =
-  "The speaker may mix Kazakh, Russian and English words in the same sentence. Transcribe every word in the language and script it was spoken in (Kazakh in Kazakh Cyrillic, Russian in Russian, English in Latin letters). Personal organizer: tasks, reminders, notes. Мысалы: ертең сағат үште professor-ға позвонить ету керек.";
+  "The speaker may mix Russian and English words in the same sentence. Transcribe every word in the language and script it was spoken in (Russian in Cyrillic, English in Latin letters). Personal organizer: tasks, reminders, notes. Например: завтра в три позвонить professor-у насчёт deadline.";
 
-/** Speech-to-text for mixed Kazakh / Russian / English using OpenAI's transcription models. */
+/** Speech-to-text for mixed Russian / English using OpenAI-compatible transcription models. */
 export async function POST(req: Request) {
   const blocked = await guardAiRequest(req);
   if (blocked) return blocked;

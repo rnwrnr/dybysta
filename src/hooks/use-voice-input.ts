@@ -10,7 +10,7 @@ export type VoiceState = "idle" | "listening" | "transcribing";
 /**
  * One voice input for the whole app.
  * - With an OpenAI key: records audio and transcribes it on the server, which
- *   understands Kazakh, Russian and English mixed in one sentence.
+ *   understands Russian and English mixed in one sentence.
  * - Without: uses the browser's speech recognition in the chosen language.
  * `onText` receives the final text once the user stops speaking.
  */

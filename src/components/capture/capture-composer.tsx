@@ -171,7 +171,7 @@ export function CaptureComposer({ autoFocus, compact, onComplete }: { autoFocus?
           {(micState === "thinking" || micState === "transcribing") && heard && <p className="max-w-xl text-[15px] text-muted-foreground">&ldquo;{heard}&rdquo;</p>}
           {micState === "idle" &&
             (voice.mode === "server" ? (
-              <p className="text-[13.5px] text-muted-foreground">{t("Kazakh, Russian and English — even mixed in one sentence")}</p>
+              <p className="text-[13.5px] text-muted-foreground">{t("Russian and English — even mixed in one sentence")}</p>
             ) : (
               <div className="flex items-center justify-center gap-2 text-[13.5px] text-muted-foreground">
                 {t("Voice language")}: <LanguageToggle value={data.preferences.voice_language ?? "en-US"} onChange={(v) => data.savePreferences({ voice_language: v })} />

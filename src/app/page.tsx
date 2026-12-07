@@ -6,7 +6,7 @@ import { LanguageSwitch } from "@/lib/i18n/provider";
 import { getServerT } from "@/lib/i18n/server";
 
 const FEATURES = [
-  { icon: Mic, title: "Speak or type naturally", body: "Kazakh, Russian and English — even mixed in one sentence." },
+  { icon: Mic, title: "Speak or type naturally", body: "Russian and English — even mixed in one sentence." },
   { icon: Sparkles, title: "Your second brain", body: "Tasks, reminders, ideas and notes are saved instantly and sorted into the right folders automatically." },
   { icon: ShieldCheck, title: "Acts like JARVIS", body: "Tell it what to do — it creates, edits, moves and organizes things itself. Every action can be undone." },
   { icon: Bell, title: "Smart reminders", body: "Notifications with snooze, repeat schedules and quiet hours — fully under your control." },

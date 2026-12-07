@@ -8,7 +8,7 @@ keep explanations simple, and do the technical work yourself.
 - AI acts like JARVIS: it executes instructions itself (create/edit/delete/move items, create categories) and never asks for confirmation. Every action can be undone (Undo button).
 - Everything is auto-saved and auto-organized: each item gets a topic category (new categories created when nothing fits); notes also get a folder.
 - Voice is the main feature: big microphone on the dashboard; voice editing inside tasks/notes ("Change by voice").
-- Mixed Kazakh + Russian + English speech in one sentence (needs a server AI key; browser fallback is one language at a time: EN/RU/KZ).
+- Mixed Russian + English speech in one sentence (needs a server AI key; browser fallback is one language at a time: EN/RU). The owner asked to remove all mentions of the Kazakh language from the app (Dec 2026) — do not add them back.
 - Design: beige/sand palette (no purple), larger fonts, simple uncluttered pages.
 - Full English and Russian interface (switch in sidebar / Settings).
 - Pricing discussed: 1,990 ₸/month, 17,990 ₸/year, launch offer 990 ₸/month for the first year. Payments are NOT built yet (plan: Kaspi).
