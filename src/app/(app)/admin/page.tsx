@@ -60,6 +60,20 @@ interface PaymentRow {
   premium_until: string | null;
 }
 
+/** Link to message a customer privately: WhatsApp for phone numbers, Telegram for @usernames. */
+function chatLink(contact: string | null, text: string): { href: string; label: string } | null {
+  const c = (contact ?? "").trim();
+  if (!c) return null;
+  const tg = c.match(/^@?([a-zA-Z][\w]{4,31})$/) ?? c.match(/t\.me\/([\w]+)/);
+  if (tg) return { href: `https://t.me/${tg[1]}`, label: "Telegram" };
+  const digits = c.replace(/\D/g, "");
+  if (digits.length >= 10) {
+    const num = digits.length === 11 && digits.startsWith("8") ? `7${digits.slice(1)}` : digits;
+    return { href: `https://wa.me/${num}?text=${encodeURIComponent(text)}`, label: "WhatsApp" };
+  }
+  return null;
+}
+
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-2xl border bg-card px-4 py-3">
@@ -196,12 +210,22 @@ export default function AdminPage() {
                   {formatTenge(r.amount)} · {r.plan === "year" ? t("1 year") : t("1 month")}
                 </p>
                 <p className="text-[14px] text-muted-foreground">
-                  {t("Paid by")}: <span className="text-foreground">{r.payer_name || "—"}</span>
-                  {r.payer_phone ? ` · ${r.payer_phone}` : ""} · {t("Account")}: {r.email}
+                  {t("Name")}: <span className="text-foreground">{r.payer_name || "—"}</span>
+                  {r.payer_phone ? ` · ${t("Contact")}: ${r.payer_phone}` : ""} · {t("Account")}: {r.email}
                 </p>
                 <p className="text-[13px] text-muted-foreground">{formatDateTime(r.created_at)}</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                {(() => {
+                  const link = chatLink(r.payer_phone, t("Hello! This is DYBYSTA. Payment for Premium ({amount}) — Kaspi details: ", { amount: formatTenge(r.amount) }));
+                  return link ? (
+                    <Button asChild size="sm" variant="outline">
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        {t("Write on {app}", { app: link.label })}
+                      </a>
+                    </Button>
+                  ) : null;
+                })()}
                 <Button size="sm" variant="outline" disabled={busyId === r.id} onClick={() => review(r.id, false)}>
                   <X /> {t("Reject")}
                 </Button>
@@ -211,7 +235,7 @@ export default function AdminPage() {
               </div>
             </div>
           ))}
-          <p className="text-[13px] text-muted-foreground">{t("Check your Kaspi history for a transfer with this amount and name, then approve. Premium is extended by 30 days.")}</p>
+          <p className="text-[13px] text-muted-foreground">{t("Send the person your Kaspi details privately (button «Write on WhatsApp/Telegram»). When the money appears in your Kaspi history, press «Approve» — Premium is extended by 30 days.")}</p>
         </CardContent>
       </Card>
 

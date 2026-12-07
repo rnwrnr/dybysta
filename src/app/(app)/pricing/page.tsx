@@ -58,8 +58,12 @@ function PayDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
             <span className="inline-flex size-12 items-center justify-center rounded-full bg-success/12 text-[oklch(0.45_0.12_155)]">
               <Check className="size-6" />
             </span>
-            <DialogTitle>{t("Thank you! Payment sent for confirmation")}</DialogTitle>
-            <DialogDescription>{t("We'll check the Kaspi transfer and turn on Premium, usually within a few hours. You'll see it here and in the sidebar.")}</DialogDescription>
+            <DialogTitle>{hasDetails ? t("Thank you! Payment sent for confirmation") : t("Thank you! Request sent")}</DialogTitle>
+            <DialogDescription>
+              {hasDetails
+                ? t("We'll check the Kaspi transfer and turn on Premium, usually within a few hours. You'll see it here and in the sidebar.")
+                : t("We'll message you privately with the payment details, usually within a few hours. After the payment arrives, we turn Premium on — you'll see it here and in the sidebar.")}
+            </DialogDescription>
             <Button onClick={() => onOpenChange(false)}>{t("Done")}</Button>
           </div>
         ) : (
@@ -71,7 +75,28 @@ function PayDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
               </DialogDescription>
             </DialogHeader>
             {!hasDetails ? (
-              <p className="rounded-xl bg-warning/10 px-4 py-3 text-[15px]">{t("Payment details haven't been added yet. Please try again later.")}</p>
+              <form onSubmit={submit} className="grid gap-4">
+                <p className="rounded-xl bg-muted/70 px-4 py-3 text-[15px]">
+                  {t("For your safety we don't publish payment details. Leave your contact and we'll send the Kaspi details to you privately.")}
+                </p>
+                <div className="grid gap-1">
+                  <Label htmlFor="req-name">{t("Your name")}</Label>
+                  <Input id="req-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder={t("e.g. Sezim S.")} maxLength={120} />
+                </div>
+                <div className="grid gap-1">
+                  <Label htmlFor="req-contact">{t("WhatsApp, Telegram or phone")}</Label>
+                  <Input id="req-contact" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("+7 7__ ___ __ __ or @username")} maxLength={40} />
+                </div>
+                <DialogFooter>
+                  <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                    {t("Cancel")}
+                  </Button>
+                  <Button type="submit" disabled={busy || !name.trim() || !phone.trim()}>
+                    {busy && <Loader2 className="animate-spin" />}
+                    {t("Request payment details")}
+                  </Button>
+                </DialogFooter>
+              </form>
             ) : (
               <form onSubmit={submit} className="grid gap-4">
                 <ol className="grid gap-3 text-[15px]">
@@ -179,7 +204,7 @@ export default function PricingPage() {
             </div>
             {plan.pending_requests > 0 && (
               <p className="mt-3 flex items-center gap-2 text-[14.5px] text-[oklch(0.45_0.12_60)]">
-                <Clock className="size-4" /> {t("Your payment is waiting for confirmation.")}
+                <Clock className="size-4" /> {t("Your Premium request is being processed. We'll contact you or turn Premium on soon.")}
               </p>
             )}
           </div>
