@@ -24,7 +24,8 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 - `src/lib/i18n/` — translations keyed by English text; Russian in `ru.ts`. Components use `const { t } = useT()`. Add a Russian entry for every new UI string.
 - Subscriptions: `supabase/migrations/0005_subscriptions.sql` (tables + SECURITY DEFINER functions `my_plan`, `consume_ai_action`, `ai_quota_ok`, `submit_payment_request`, `admin_*`; tables have RLS with no policies). Client: `src/components/app/plan.tsx` (`usePlan`, Upgrade dialog), pages `/pricing` and `/admin`. Limit enforced in `src/lib/ai/guard.ts` (`checkAiQuota`) for `/api/ai/agent` (consume) and `/api/ai/transcribe` (check). SQL is tested locally with Postgres 16 + a stub `auth` schema.
 - Two-factor (TOTP via Supabase MFA): `0006_two_factor.sql` adds `dyb_aal_ok()` + RESTRICTIVE RLS on all user tables (2FA users need an aal2 session); `is_admin()` and `delete_my_account()` also require it. UI: `src/components/settings/two-factor.tsx` (Settings → Security, `/verify-2fa`), redirects in `src/middleware.ts` and `auth-form.tsx`, AI guard checks AAL. Recovery SQL in DEPLOY.md.
-- `supabase/setup.sql` — whole database in one file (= migrations 0001–0006). New schema changes: add `0007_...sql` AND update `setup.sql`. Newer Supabase projects need explicit GRANTs (see 0004) — include grants for any new table.
+- Help & contact: public page `/help` (FAQ, contact buttons, message form for anyone — no account needed). `POST /api/support` (per-IP limit 5/10 min + honeypot) → `submit_support_message` (0007). Messages + contact settings (support_email, telegram, whatsapp, instagram) on `/admin`; `public_contacts()` is callable by anon.
+- `supabase/setup.sql` — whole database in one file (= migrations 0001–0007). New schema changes: add `0008_...sql` AND update `setup.sql`. Newer Supabase projects need explicit GRANTs (see 0004) — include grants for any new table.
 - `DEPLOY.md` — launch steps for the owner.
 
 ## Deployment (live)
@@ -42,13 +43,13 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 
 ## Current state (Dec 2026)
 - Live and working: sign-up/sign-in (Supabase), AI via Groq `openai/gpt-oss-120b` (check: `/api/ai/status?check=1` while signed in), voice, notes/tasks, Premium page, Admin page, Vercel Web Analytics (enabled in Vercel).
-- Database steps the owner ran: `setup.sql` (0001–0003), grants (0004), subscriptions (0005) + their admin email + free limit 60. **Asked to run 0006 (2FA) — confirm before assuming.** The partner may be added as a second admin (`insert into public.app_admins ...`).
+- Database steps the owner ran: `setup.sql` (0001–0003), grants (0004), subscriptions (0005) + their admin email + free limit 60. **Asked to run 0006 (2FA) and 0007 (help/contact) — confirm before assuming.** The partner may be added as a second admin (`insert into public.app_admins ...`).
 - Teacher gets Premium for free via Admin → «Выдать Премиум бесплатно» (1–3 months) or the bulk SQL `select email, public.dyb_extend_premium(id, 60, 'free premium') from auth.users where lower(email) in (...)`.
 - Past live-site bugs fixed: Supabase URL normalization, missing GRANTs (0004), empty note content NOT NULL, Groq model retirement (fallback chain in `src/lib/ai/openai.ts`), reasoning-model empty answers in the daily overview.
 - Owner-facing advice already given: Kaspi details are safe to show (receive-only) but never share SMS codes; approve only payments visible in Kaspi history; international buyers → free Premium or a friend pays; self-employed (самозанятый) regime for legal income.
 
 ## Ideas proposed but NOT built (owner may ask)
-- **Support page** «Помощь»: FAQ (microphone, «Имитация ИИ», forgot password, Premium activation time, delete account, privacy), contact buttons (Telegram/WhatsApp/Instagram/email, editable on /admin), «Сообщить о проблеме» form with auto-attached page/browser/plan, messages listed on /admin with «Решено». Owner asked for ideas; waiting for "go" + which contacts.
+- (Built Dec 2026: Help & contact page — owner planned a team Gmail, suggested dybysta.app@gmail.com; fill it on /admin.)
 - Bulk "give Premium" box on /admin (paste several emails).
 - Own funnel on /admin: visited → signed up → used AI → paid; voice usage counted separately.
 - Remove the «Имитация ИИ» label from capture/assistant too (only removed from the daily overview so far) — owner hasn't decided.

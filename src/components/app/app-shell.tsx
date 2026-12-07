@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  LifeBuoy,
   Crown,
   ShieldCheck,
   Bell,
@@ -183,6 +184,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           className="flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Settings className="size-4" /> {t("Settings")}
+        </Link>
+        <Link
+          href="/help"
+          onClick={onNavigate}
+          className="flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <LifeBuoy className="size-4" /> {t("Help & contact")}
         </Link>
         <div className="flex items-center justify-between px-2.5">
           <span className="text-[13.5px] text-muted-foreground">{t("Language")}</span>

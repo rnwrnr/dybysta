@@ -95,7 +95,10 @@ export default async function Landing() {
           </div>
         ))}
       </section>
-      <footer className="border-t py-8 text-center text-[13.5px] text-muted-foreground">© {new Date().getFullYear()} DYBYSTA · {t("Your data stays yours.")}</footer>
+      <footer className="border-t py-8 text-center text-[13.5px] text-muted-foreground">© {new Date().getFullYear()} DYBYSTA · {t("Your data stays yours.")} ·{" "}
+        <Link href="/help" className="underline-offset-2 hover:underline">
+          {t("Help & contact")}
+        </Link></footer>
     </div>
   );
 }
