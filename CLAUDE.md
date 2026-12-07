@@ -5,7 +5,7 @@ The owner is preparing to launch to customers in Kazakhstan. They are not a prog
 keep explanations simple, and do the technical work yourself.
 
 ## Product decisions (made by the owner — keep them)
-- AI acts like JARVIS: it executes instructions itself (create/edit/delete/move items, create categories) and never asks for confirmation. Every action can be undone (Undo button).
+- The AI acts on its own: it executes instructions itself (create/edit/delete/move items, create categories) and never asks for confirmation. Every action can be undone (Undo button). The owner asked to remove all "JARVIS" mentions from the app (Dec 2026) — do not use that name.
 - Everything is auto-saved and auto-organized: each item gets a topic category (new categories created when nothing fits); notes also get a folder.
 - Voice is the main feature: big microphone on the dashboard; voice editing inside tasks/notes ("Change by voice").
 - Mixed Russian + English speech in one sentence (needs a server AI key; browser fallback is one language at a time: EN/RU). The owner asked to remove all mentions of the Kazakh language from the app (Dec 2026) — do not add them back.

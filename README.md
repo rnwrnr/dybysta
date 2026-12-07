@@ -20,7 +20,7 @@ Open http://localhost:3000.
 | --- | --- |
 | No keys | **Demo mode.** Enter with just a name; data lives in `localStorage` (seeded with sample items); AI uses the built-in parser and is labeled **Simulated AI**. |
 | Supabase keys | Real email/password accounts; data stored in Postgres with Row Level Security. |
-| `OPENAI_API_KEY` | Live JARVIS agent (executes commands, auto-saves and auto-organizes), mixed Russian/English voice transcription, assistant and daily overview (default model `gpt-4o-mini`, set `OPENAI_MODEL` to change). Falls back to the offline parser, clearly labeled, if the API fails. |
+| `OPENAI_API_KEY` | Live AI agent (executes commands, auto-saves and auto-organizes), mixed Russian/English voice transcription, assistant and daily overview (default model `gpt-4o-mini`, set `OPENAI_MODEL` to change). Falls back to the offline parser, clearly labeled, if the API fails. |
 
 ### Supabase setup
 

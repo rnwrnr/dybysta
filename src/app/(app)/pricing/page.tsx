@@ -214,7 +214,7 @@ export default function PricingPage() {
           </p>
           <ul className="mt-6 grid gap-3">
             <Feature>{t("Unlimited AI and voice")}</Feature>
-            <Feature>{t("JARVIS commands: create, edit, move and organize by voice")}</Feature>
+            <Feature>{t("Voice commands: create, edit, move and organize")}</Feature>
             <Feature>{t("Everything in Free")}</Feature>
             <Feature>{t("Support the team behind DYBYSTA")}</Feature>
           </ul>

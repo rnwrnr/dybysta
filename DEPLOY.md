@@ -1,6 +1,6 @@
 # Going live with DYBYSTA (about 30–60 minutes)
 
-## 1. Get an OpenAI API key (needed for JARVIS + mixed-language voice) — 5 min
+## 1. Get an OpenAI API key (needed for voice commands + mixed-language voice) — 5 min
 1. Go to https://platform.openai.com → sign up → **Billing** → add a card and $10–20 of credit.
 2. **API keys** → **Create new secret key** → copy it (starts with `sk-`). Keep it secret.
    Without a key the app still works, but uses the simple offline parser ("Simulated AI").

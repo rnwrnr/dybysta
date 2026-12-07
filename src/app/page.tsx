@@ -8,7 +8,7 @@ import { getServerT } from "@/lib/i18n/server";
 const FEATURES = [
   { icon: Mic, title: "Speak or type naturally", body: "Russian and English — even mixed in one sentence." },
   { icon: Sparkles, title: "Your second brain", body: "Tasks, reminders, ideas and notes are saved instantly and sorted into the right folders automatically." },
-  { icon: ShieldCheck, title: "Acts like JARVIS", body: "Tell it what to do — it creates, edits, moves and organizes things itself. Every action can be undone." },
+  { icon: ShieldCheck, title: "Does it for you", body: "Tell it what to do — it creates, edits, moves and organizes things itself. Every action can be undone." },
   { icon: Bell, title: "Smart reminders", body: "Notifications with snooze, repeat schedules and quiet hours — fully under your control." },
   { icon: Lightbulb, title: "Ideas & notes", body: "Capture sparks of inspiration, tag them, pin notes, and turn any of them into tasks." },
   { icon: Bot, title: "Ask your assistant", body: "“What should I prioritize today?” — answers come only from what you've saved." },
