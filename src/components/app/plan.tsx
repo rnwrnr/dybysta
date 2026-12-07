@@ -30,7 +30,7 @@ const DEMO_PLAN: PlanInfo = {
   plan: "free",
   premium_until: null,
   used: 0,
-  limit: 30,
+  limit: 60,
   pending_requests: 0,
   is_admin: false,
   price_month: 1990,
@@ -108,7 +108,7 @@ function UpgradeDialog({ open, onOpenChange, plan }: { open: boolean; onOpenChan
           </span>
           <DialogTitle>{t("You've reached the free limit")}</DialogTitle>
           <DialogDescription>
-            {t("The free plan includes {n} AI actions a month. With Premium, voice and AI are unlimited.", { n: plan?.limit ?? 30 })}
+            {t("The free plan includes {n} AI actions a month. With Premium, voice and AI are unlimited.", { n: plan?.limit ?? 60 })}
           </DialogDescription>
         </DialogHeader>
         <p className="text-[15px]">

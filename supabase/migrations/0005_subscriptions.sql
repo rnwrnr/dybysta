@@ -15,7 +15,7 @@ create table if not exists public.app_settings (
 insert into public.app_settings (key, value) values
   ('price_month', '1990'),
   ('price_year', '17990'),
-  ('free_ai_limit', '30'),
+  ('free_ai_limit', '60'),
   ('kaspi_phone', ''),
   ('kaspi_name', ''),
   ('kaspi_link', '')
@@ -87,7 +87,7 @@ begin
     'plan', case when until is not null and until > now() then 'premium' else 'free' end,
     'premium_until', until,
     'used', coalesce(used, 0),
-    'limit', coalesce(public.dyb_setting('free_ai_limit'), '30')::int,
+    'limit', coalesce(public.dyb_setting('free_ai_limit'), '60')::int,
     'pending_requests', pending,
     'is_admin', public.is_admin(),
     'price_month', coalesce(public.dyb_setting('price_month'), '1990')::int,
@@ -103,7 +103,7 @@ create or replace function public.consume_ai_action() returns json language plpg
 declare
   uid uuid := auth.uid();
   m text := public.dyb_month();
-  lim int := coalesce(public.dyb_setting('free_ai_limit'), '30')::int;
+  lim int := coalesce(public.dyb_setting('free_ai_limit'), '60')::int;
   premium boolean;
   used int;
 begin
@@ -130,7 +130,7 @@ begin
   select coalesce(premium_until > now(), false) into premium from public.subscriptions where user_id = uid;
   if coalesce(premium, false) then return true; end if;
   select count into used from public.ai_usage where user_id = uid and month = public.dyb_month();
-  return coalesce(used, 0) < coalesce(public.dyb_setting('free_ai_limit'), '30')::int;
+  return coalesce(used, 0) < coalesce(public.dyb_setting('free_ai_limit'), '60')::int;
 end $$;
 
 -- The user says "I paid via Kaspi"; an admin confirms it.

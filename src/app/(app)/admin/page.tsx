@@ -234,7 +234,7 @@ export default function AdminPage() {
                   ["kaspi_link", "Kaspi payment link (optional)", "https://pay.kaspi.kz/..."],
                   ["price_month", "Premium price per month (₸)", "1990"],
                   ["price_year", "Premium price per year (₸)", "17990"],
-                  ["free_ai_limit", "Free AI actions per month", "30"],
+                  ["free_ai_limit", "Free AI actions per month", "60"],
                 ] as const
               ).map(([key, label, ph]) => (
                 <div key={key} className="grid gap-1.5">

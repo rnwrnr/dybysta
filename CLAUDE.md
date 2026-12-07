@@ -11,7 +11,7 @@ keep explanations simple, and do the technical work yourself.
 - Mixed Russian + English speech in one sentence (needs a server AI key; browser fallback is one language at a time: EN/RU). The owner asked to remove all mentions of the Kazakh language from the app (Dec 2026) — do not add them back.
 - Design: beige/sand palette (no purple), larger fonts, simple uncluttered pages.
 - Full English and Russian interface (switch in sidebar / Settings).
-- Plans: **Free** (monthly AI-action limit, default 30) and **Premium** (unlimited), 1,990 ₸/month or 17,990 ₸/year. No company (ИП/ТОО) — it's a university project — so payment is a Kaspi transfer that an admin confirms on `/admin` (owner may register as self-employed / самозанятый). Prices, free limit and Kaspi details are editable on `/admin` (stored in `app_settings`). Admins = emails in table `app_admins` (added via SQL).
+- Plans: **Free** (monthly AI-action limit, default 60) and **Premium** (unlimited), 1,990 ₸/month or 17,990 ₸/year. No company (ИП/ТОО) — it's a university project — so payment is a Kaspi transfer that an admin confirms on `/admin` (owner may register as self-employed / самозанятый). Prices, free limit and Kaspi details are editable on `/admin` (stored in `app_settings`). Admins = emails in table `app_admins` (added via SQL).
 
 ## Stack & structure
 Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components (hand-written in `src/components/ui`, the shadcn registry was unreachable) + Supabase + OpenAI SDK.
