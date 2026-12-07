@@ -1,8 +1,10 @@
 # DYBYSTA — project briefing for Claude
 
 DYBYSTA is a voice-first "second brain" web app (tasks, reminders, notes, ideas, events, calendar, AI assistant).
-The owner is preparing to launch to customers in Kazakhstan. They are not a programmer: give click-by-click instructions,
-keep explanations simple, and do the technical work yourself.
+It is a **university Technological Entrepreneurship finals project** (Narxoz, Almaty) that must sell to real people; it runs until about the end of January 2027.
+The owner (account aruzanzanserik3@gmail.com, team with a partner) is not a programmer: give click-by-click instructions,
+keep explanations simple, write Russian UI labels in guidance (the owner uses the Russian interface), and do the technical work yourself.
+Live site: https://dybysta.vercel.app
 
 ## Product decisions (made by the owner — keep them)
 - The AI acts on its own: it executes instructions itself (create/edit/delete/move items, create categories) and never asks for confirmation. Every action can be undone (Undo button). The owner asked to remove all "JARVIS" mentions from the app (Dec 2026) — do not use that name.
@@ -37,6 +39,19 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 - Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before pushing; test UI flows with Playwright against `npm start` (demo mode works without any keys).
 - Commit and push to `main` when a change is done and tested (the owner relies on auto-deploy).
 - Never commit secrets. `.env.local` is git-ignored.
+
+## Current state (Dec 2026)
+- Live and working: sign-up/sign-in (Supabase), AI via Groq `openai/gpt-oss-120b` (check: `/api/ai/status?check=1` while signed in), voice, notes/tasks, Premium page, Admin page, Vercel Web Analytics (enabled in Vercel).
+- Database steps the owner ran: `setup.sql` (0001–0003), grants (0004), subscriptions (0005) + their admin email + free limit 60. **Asked to run 0006 (2FA) — confirm before assuming.** The partner may be added as a second admin (`insert into public.app_admins ...`).
+- Teacher gets Premium for free via Admin → «Выдать Премиум бесплатно» (1–3 months) or the bulk SQL `select email, public.dyb_extend_premium(id, 60, 'free premium') from auth.users where lower(email) in (...)`.
+- Past live-site bugs fixed: Supabase URL normalization, missing GRANTs (0004), empty note content NOT NULL, Groq model retirement (fallback chain in `src/lib/ai/openai.ts`), reasoning-model empty answers in the daily overview.
+- Owner-facing advice already given: Kaspi details are safe to show (receive-only) but never share SMS codes; approve only payments visible in Kaspi history; international buyers → free Premium or a friend pays; self-employed (самозанятый) regime for legal income.
+
+## Ideas proposed but NOT built (owner may ask)
+- **Support page** «Помощь»: FAQ (microphone, «Имитация ИИ», forgot password, Premium activation time, delete account, privacy), contact buttons (Telegram/WhatsApp/Instagram/email, editable on /admin), «Сообщить о проблеме» form with auto-attached page/browser/plan, messages listed on /admin with «Решено». Owner asked for ideas; waiting for "go" + which contacts.
+- Bulk "give Premium" box on /admin (paste several emails).
+- Own funnel on /admin: visited → signed up → used AI → paid; voice usage counted separately.
+- Remove the «Имитация ИИ» label from capture/assistant too (only removed from the daily overview so far) — owner hasn't decided.
 
 ## Known gaps / next steps
 - Automatic card payments (CloudPayments / Kaspi Pay) once a company exists; payment confirmation is manual now.
