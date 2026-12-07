@@ -39,7 +39,7 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 
 ## Known gaps / next steps
 - Automatic card payments (CloudPayments / Kaspi Pay) once a company exists; payment confirmation is manual now.
-- Visitor analytics (not built yet; options discussed: Vercel Web Analytics, own page-view counter on /admin, Yandex Metrica, Microsoft Clarity).
+- Visitor analytics: Vercel Web Analytics is on (`<Analytics />` in `src/app/layout.tsx`; its script 404s locally — normal). Not built: own visit→signup→AI→paid funnel on /admin.
 - Push notifications when the browser is closed (reminders currently fire only while a tab is open).
 - Custom email sender for Supabase (built-in sender is rate-limited).
 - Real Supabase + Groq/OpenAI flows have not been tested from the dev container (its network blocks outside services); the owner tests on the live site.

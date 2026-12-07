@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { getServerLang, getServerT } from "@/lib/i18n/server";
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Toaster />
           </TooltipProvider>
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );
