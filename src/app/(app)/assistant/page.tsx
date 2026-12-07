@@ -192,7 +192,7 @@ export default function AssistantPage() {
                         </Button>
                       </div>
                     )}
-                    {m.simulated && <p className="mt-2 text-[12.5px] text-muted-foreground">{t("Simulated AI")}</p>}
+                    {m.simulated && <p className="mt-2 text-[12.5px] text-muted-foreground">{t("Simplified mode")}</p>}
                   </div>
                 </div>
               )

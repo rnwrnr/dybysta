@@ -793,4 +793,10 @@ export const RU: Record<string, string | string[]> = {
   "Write to us below from the email of your account — we'll reset two-factor protection so you can sign in with your password.": "Напишите нам ниже и укажите почту вашего аккаунта — мы сбросим двухфакторную защиту, и вы сможете войти по паролю.",
   "Write your message…": "Напишите сообщение…",
   "Your message": "Ваше сообщение",
+  "Simplified mode": "Упрощённый режим",
+  "The AI was unavailable for a moment, so a simpler built-in mode answered. Please check the result, or try again in a minute.": "ИИ был недоступен на минуту, поэтому ответил упрощённый встроенный режим. Проверьте результат или попробуйте ещё раз через минуту.",
+  "AI works in simplified mode (no AI key).": "ИИ работает в упрощённом режиме (нет ключа ИИ).",
+  "Simplified mode: no AI key is configured, so a built-in rule-based mode runs on the server. Results are labeled “Simplified mode”.": "Упрощённый режим: ключ ИИ не настроен, поэтому на сервере работает встроенный режим по правилам. Результаты помечены «Упрощённый режим».",
+  "It says «Simplified mode»": "Написано «Упрощённый режим»",
+  "In simplified mode, your text is processed by DYBYSTA's own server code and is not sent to any AI provider. Voice is transcribed by your browser's speech service.": "В упрощённом режиме ваш текст обрабатывает сервер DYBYSTA и никуда не отправляет. Речь распознаёт сервис вашего браузера.",
 };

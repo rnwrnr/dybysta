@@ -52,7 +52,7 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 - (Built Dec 2026: Help & contact page — owner planned a team Gmail, suggested dybysta.app@gmail.com; fill it on /admin.)
 - Bulk "give Premium" box on /admin (paste several emails).
 - Own funnel on /admin: visited → signed up → used AI → paid; voice usage counted separately.
-- Remove the «Имитация ИИ» label from capture/assistant too (only removed from the daily overview so far) — owner hasn't decided.
+- (Done Dec 2026: the fallback label is now «Упрощённый режим» / "Simplified mode"; removed from the daily overview.)
 
 ## Known gaps / next steps
 - Automatic card payments (CloudPayments / Kaspi Pay) once a company exists; payment confirmation is manual now.

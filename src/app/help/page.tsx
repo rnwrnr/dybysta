@@ -34,7 +34,7 @@ const handle = (v: string) => v.trim().replace(/^@/, "").replace(/^https?:\/\/(w
 
 const FAQ: [string, string][] = [
   ["The microphone doesn't work", "Allow microphone access when the browser asks (or tap the lock icon next to the address and allow the microphone). Voice works in Chrome, Edge and Safari. Tap the microphone once to start and once more to finish."],
-  ["It says «Simulated AI»", "The AI service was briefly busy, so a simpler offline mode answered. Wait a minute and try again."],
+  ["It says «Simplified mode»", "The AI service was briefly busy, so a simpler offline mode answered. Wait a minute and try again."],
   ["I forgot my password", "On the sign-in page, tap «Forgot password?» and follow the link in the email. Check the spam folder too."],
   ["How do I get Premium?", "Open «Premium» in the menu, transfer the amount via Kaspi and press «I've paid». We turn Premium on after checking the transfer, usually within a few hours."],
   ["I paid, but Premium isn't on yet", "Make sure you pressed «I've paid» after the transfer. If more than a day has passed, write to us below and mention the name you paid from."],

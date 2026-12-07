@@ -99,10 +99,10 @@ export function SimulatedBadge({ className }: { className?: string }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <Badge variant="warning" className={cn("cursor-help", className)}>
-          <Sparkles /> {t("Simulated AI")}
+          <Sparkles /> {t("Simplified mode")}
         </Badge>
       </TooltipTrigger>
-      <TooltipContent>{t("No OpenAI key configured (or the AI service failed). This result comes from DYBYSTA's built-in rule-based parser.")}</TooltipContent>
+      <TooltipContent>{t("The AI was unavailable for a moment, so a simpler built-in mode answered. Please check the result, or try again in a minute.")}</TooltipContent>
     </Tooltip>
   );
 }

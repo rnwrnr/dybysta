@@ -313,7 +313,7 @@ export default function SettingsPage() {
           <Row title={t("AI daily overview")} description={t("Show an AI summary of your day on the dashboard.")}>
             <Switch checked={p.daily_overview_enabled} onCheckedChange={(v) => save({ daily_overview_enabled: v })} aria-label={t("AI daily overview")} />
           </Row>
-          <Row title={t("AI engine")} description={ai.configured ? t("OpenAI ({model}) — configured by the server.", { model: ai.model ?? "" }) : t("Simulated: no OpenAI key is configured, so a built-in rule-based parser runs on the server. Results are labeled “Simulated AI”.")}>
+          <Row title={t("AI engine")} description={ai.configured ? t("OpenAI ({model}) — configured by the server.", { model: ai.model ?? "" }) : t("Simplified mode: no AI key is configured, so a built-in rule-based mode runs on the server. Results are labeled “Simplified mode”.")}>
             <span className={cn("rounded-md px-2 py-1 text-[13.5px] font-medium", ai.configured ? "bg-success/12 text-[oklch(0.45_0.12_155)]" : "bg-warning/15 text-[oklch(0.5_0.13_60)]")}>{ai.configured ? t("Live") : t("Demo")}</span>
           </Row>
           <div className="grid gap-2 py-3 text-[14px] leading-relaxed text-muted-foreground">
@@ -325,7 +325,7 @@ export default function SettingsPage() {
               <KeyRound className="mt-0.5 size-3.5 shrink-0 text-primary" />
               {ai.configured
                 ? t("When you use AI features, only the text you submit (and, for the assistant and overview, a summary of your own saved items) is sent to OpenAI to generate the response. Voice is transcribed by your browser's speech service.")
-                : t("With simulated AI, your text is processed by DYBYSTA's own server code and is not sent to any AI provider. Voice is transcribed by your browser's speech service.")}
+                : t("In simplified mode, your text is processed by DYBYSTA's own server code and is not sent to any AI provider. Voice is transcribed by your browser's speech service.")}
             </p>
             <p className="flex gap-2">
               <Database className="mt-0.5 size-3.5 shrink-0 text-primary" />

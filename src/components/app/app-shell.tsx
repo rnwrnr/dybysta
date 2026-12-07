@@ -175,7 +175,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               <FlaskConical className="size-3.5" /> {t("Demo mode")}
             </p>
             {mode === "demo" && <p>{t("Data is stored only in this browser.")}</p>}
-            {!ai.configured && <p>{t("AI responses are simulated (no OpenAI key).")}</p>}
+            {!ai.configured && <p>{t("AI works in simplified mode (no AI key).")}</p>}
           </div>
         )}
         <Link
