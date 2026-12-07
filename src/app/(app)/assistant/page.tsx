@@ -6,7 +6,7 @@ import { ArrowUp, Bot, Loader2, RotateCcw, ShieldCheck, Sparkles } from "lucide-
 import { Button } from "@/components/ui/button";
 import { ListeningBars } from "@/components/capture/voice-controls";
 import { BigMic } from "@/components/capture/capture-composer";
-import { type AppliedChange, useAgent } from "@/components/app/agent";
+import { type AppliedChange, LimitReachedError, useAgent } from "@/components/app/agent";
 import { useVoiceInput } from "@/hooks/use-voice-input";
 import { Markdown } from "@/components/capture/markdown";
 import { useDialogs } from "@/components/app/dialogs";
@@ -70,7 +70,8 @@ export default function AssistantPage() {
         return [...m, { role: "assistant", content: r.reply, simulated: r.simulated }];
       });
     } catch (e) {
-      setMessages((m) => [...m, { role: "assistant", content: `⚠️ ${e instanceof Error ? e.message : t("Something went wrong.")}` }]);
+      if (e instanceof LimitReachedError) setMessages((m) => [...m, { role: "assistant", content: `👑 ${e.message}` }]);
+      else setMessages((m) => [...m, { role: "assistant", content: `⚠️ ${e instanceof Error ? e.message : t("Something went wrong.")}` }]);
     } finally {
       setLoading(false);
     }

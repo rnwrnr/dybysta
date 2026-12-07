@@ -4,6 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Crown,
+  ShieldCheck,
   Bell,
   Bot,
   CalendarDays,
@@ -30,6 +32,7 @@ import { DataProvider, useData } from "@/lib/data/store";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
 import { DialogsProvider, useDialogs } from "./dialogs";
+import { PlanBadge, PlanProvider, usePlan } from "./plan";
 import { Logo } from "./logo";
 import { NotificationCenter } from "./notification-center";
 import { ReminderScheduler } from "./reminder-scheduler";
@@ -56,6 +59,12 @@ function initials(name: string | null | undefined) {
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { plan } = usePlan();
+  const items = [
+    ...NAV,
+    { href: "/pricing", label: "Premium", icon: Crown },
+    ...(plan?.is_admin ? [{ href: "/admin", label: "Admin", icon: ShieldCheck }] : []),
+  ];
   const { tasks, reminders } = useData();
   const now = useNow(60_000);
   const { t } = useT();
@@ -66,7 +75,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   };
   return (
     <nav className="grid gap-0.5">
-      {NAV.map((item) => {
+      {items.map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
         const Icon = item.icon;
         return (
@@ -112,6 +121,7 @@ function UserMenu() {
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[14.5px] font-medium">{profile.full_name ?? t("You")}</span>
             <span className="block truncate text-[12.5px] text-muted-foreground">{mode === "demo" ? t("Demo account") : profile.email}</span>
+            <PlanBadge />
           </span>
         </button>
       </DropdownMenuTrigger>
@@ -315,9 +325,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <DemoGate>
       <DataProvider>
-        <DialogsProvider>
-          <ShellInner>{children}</ShellInner>
-        </DialogsProvider>
+        <PlanProvider>
+          <DialogsProvider>
+            <ShellInner>{children}</ShellInner>
+          </DialogsProvider>
+        </PlanProvider>
       </DataProvider>
     </DemoGate>
   );

@@ -7,6 +7,11 @@ import { useData } from "@/lib/data/store";
 import { useT } from "@/lib/i18n/provider";
 import type { TableMap } from "@/lib/types";
 
+/** Thrown when the free plan's monthly AI limit is reached. */
+export class LimitReachedError extends Error {
+  limitReached = true;
+}
+
 export interface AppliedChange {
   table: AgentTable;
   kind: "created" | "updated" | "deleted";
@@ -53,8 +58,13 @@ export function useAgent() {
           language: lang,
         }),
       });
-      const json = (await res.json()) as AgentResponse & { error?: string };
+      const json = (await res.json()) as AgentResponse & { error?: string; code?: string };
+      if (res.status === 402 || json.code === "limit_reached") {
+        window.dispatchEvent(new CustomEvent("dybysta:limit-reached"));
+        throw new LimitReachedError(json.error ?? t("You've used all free AI actions for this month. Upgrade to Premium for unlimited use."));
+      }
       if (!res.ok) throw new Error(json.error ?? t("Something went wrong. Please try again."));
+      window.dispatchEvent(new CustomEvent("dybysta:ai-used"));
       const { applied, failed } = await execute(json.actions ?? []);
       let reply = json.reply;
       if (json.actions?.length && !applied.length) reply = t("Nothing was saved.");

@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Loader2, Mic, Square } from "lucide-react";
 import { toast } from "sonner";
-import { type AppliedChange, useAgent } from "@/components/app/agent";
+import { type AppliedChange, LimitReachedError, useAgent } from "@/components/app/agent";
 import { useVoiceInput } from "@/hooks/use-voice-input";
 import type { AgentFocus } from "@/lib/ai/agent-types";
 import { useT } from "@/lib/i18n/provider";
@@ -26,6 +26,7 @@ export function VoiceEdit({ focus, onApplied, className }: { focus: AgentFocus; 
       else toast(r.reply || t("Nothing to change."));
       setTyped("");
     } catch (e) {
+      if (e instanceof LimitReachedError) return; // the Upgrade window opens automatically
       toast.error(e instanceof Error ? e.message : t("Something went wrong. Please try again."));
     } finally {
       setBusy(false);

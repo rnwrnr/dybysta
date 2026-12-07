@@ -26,3 +26,26 @@ export async function guardAiRequest(req: Request): Promise<NextResponse | null>
   else if (++entry.count > 30) return NextResponse.json({ error: translate(reqLang(req), "Too many AI requests — please wait a minute.") }, { status: 429 });
   return null;
 }
+
+/**
+ * Free-plan limit. "consume" counts one AI action (agent requests); "check" only
+ * verifies there is quota left (voice transcription, which is followed by an agent request).
+ * Demo mode (no Supabase) has no limits. If the subscription tables are missing
+ * (migration not run yet), AI keeps working rather than breaking the app.
+ */
+export async function checkAiQuota(req: Request, mode: "consume" | "check"): Promise<NextResponse | null> {
+  if (!isSupabaseConfigured) return null;
+  const sb = await getSupabaseServer();
+  const { data, error } = mode === "consume" ? await sb.rpc("consume_ai_action") : await sb.rpc("ai_quota_ok");
+  if (error) {
+    console.error("[quota] check failed (is migration 0005 applied?)", error.message);
+    return null;
+  }
+  const allowed = mode === "consume" ? Boolean((data as { allowed?: boolean })?.allowed) : Boolean(data);
+  if (allowed) return null;
+  const lang = reqLang(req);
+  return NextResponse.json(
+    { error: translate(lang, "You've used all free AI actions for this month. Upgrade to Premium for unlimited use."), code: "limit_reached" },
+    { status: 402 }
+  );
+}

@@ -85,6 +85,10 @@ export function useVoiceInput(onText: (text: string) => void) {
         fd.append("audio", blob, `voice.${ext}`);
         const res = await fetch("/api/ai/transcribe", { method: "POST", body: fd });
         const json = await res.json();
+        if (res.status === 402 || json.code === "limit_reached") {
+          window.dispatchEvent(new CustomEvent("dybysta:limit-reached"));
+          return;
+        }
         if (!res.ok) throw new Error(json.error ?? "Transcription failed");
         if (json.text) onTextRef.current(json.text);
         else setError(t("I didn't hear anything — try again a bit closer to the mic."));

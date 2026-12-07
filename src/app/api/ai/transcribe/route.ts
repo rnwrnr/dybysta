@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI, { toFile } from "openai";
-import { guardAiRequest } from "@/lib/ai/guard";
+import { checkAiQuota, guardAiRequest } from "@/lib/ai/guard";
 import { isOpenAIConfigured, shortError, transcribeModels } from "@/lib/ai/openai";
 
 export const maxDuration = 60;
@@ -13,6 +13,8 @@ export async function POST(req: Request) {
   const blocked = await guardAiRequest(req);
   if (blocked) return blocked;
   if (!isOpenAIConfigured()) return NextResponse.json({ error: "Server transcription needs an OpenAI key." }, { status: 501 });
+  const overLimit = await checkAiQuota(req, "check");
+  if (overLimit) return overLimit;
 
   let file: File | null = null;
   try {

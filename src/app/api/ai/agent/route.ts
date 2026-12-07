@@ -4,7 +4,7 @@ import { heuristicAgent } from "@/lib/ai/agent-heuristic";
 import { runOpenAIAgent } from "@/lib/ai/agent-openai";
 import type { AgentResponse } from "@/lib/ai/agent-types";
 import type { AssistantContext } from "@/lib/ai/context";
-import { guardAiRequest } from "@/lib/ai/guard";
+import { checkAiQuota, guardAiRequest } from "@/lib/ai/guard";
 import { isOpenAIConfigured, shortError } from "@/lib/ai/openai";
 import { translate } from "@/lib/i18n/core";
 
@@ -29,6 +29,8 @@ export async function POST(req: Request) {
   }
   const last = [...body.messages].reverse().find((m) => m.role === "user")?.content?.trim() ?? "";
   if (!last) return NextResponse.json({ error: translate(body.language, "Say or type something first.") }, { status: 400 });
+  const overLimit = await checkAiQuota(req, "consume");
+  if (overLimit) return overLimit;
 
   if (isOpenAIConfigured()) {
     try {

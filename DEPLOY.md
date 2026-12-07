@@ -32,7 +32,15 @@ Skip this for a pure demo: without Supabase every visitor gets a private demo st
 - Open a note → **Change by voice** → "add: …".
 - Switch EN / RU in the sidebar.
 
-## 5. Accepting customers today
+## 5. Turn on Premium subscriptions
+1. Supabase → **SQL Editor** → **New query** → paste `supabase/migrations/0005_subscriptions.sql` → **Run** ("Success").
+2. Make yourself an admin (replace the email with your account's email) → **Run**:
+   `insert into public.app_admins (email) values ('you@example.com');`
+3. Reload the site: **Admin** appears in the sidebar. Fill in **Kaspi phone number** and **Recipient name**, then **Save**.
+4. Customers: **Premium** → **Get Premium** → transfer via Kaspi → **I've paid**. You: **Admin** → check Kaspi → **Approve**.
+5. Free Premium (teacher, testers): **Admin** → **Give Premium for free** → their email → 1 year.
+
+## 6. Accepting customers today
 - **Sign-ups**: with Supabase configured, anyone can create an account on the live site.
 - **Payments**: the app has no built-in payments yet. For launch day, the simplest option in Kazakhstan is a Kaspi QR / Kaspi Pay link or a Google Form for preorders, then giving access manually. Proper subscriptions (Kaspi Pay / CloudPayments / Stripe) can be added next.
 - **Costs**: OpenAI usage for a typical user is a few cents per day. Set a monthly spending limit in OpenAI → Billing → Limits.

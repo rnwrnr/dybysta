@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUp, Bell, CalendarDays, CheckCircle2, FolderOpen, Lightbulb, Loader2, Mic, Pencil, StickyNote, Trash2, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { type AgentResult, useAgent } from "@/components/app/agent";
+import { type AgentResult, LimitReachedError, useAgent } from "@/components/app/agent";
 import { SimulatedBadge } from "@/components/items/meta";
 import { useVoiceInput } from "@/hooks/use-voice-input";
 import { useData } from "@/lib/data/store";
@@ -136,6 +136,7 @@ export function CaptureComposer({ autoFocus, compact, onComplete }: { autoFocus?
         onComplete?.();
       }
     } catch (e) {
+      if (e instanceof LimitReachedError) return; // the Upgrade window opens automatically
       toast.error(e instanceof Error ? e.message : t("Something went wrong. Please try again."));
     } finally {
       setThinking(false);
