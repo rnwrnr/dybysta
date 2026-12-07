@@ -2,7 +2,7 @@
 
 DYBYSTA is a voice-first "second brain" web app (tasks, reminders, notes, ideas, events, calendar, AI assistant).
 It is a **university Technological Entrepreneurship finals project** (Narxoz, Almaty) that must sell to real people; it runs until about the end of January 2027.
-The owner (account aruzanzanserik3@gmail.com, team with a partner) is not a programmer: give click-by-click instructions,
+The owner (team with a partner; both may be admins) is not a programmer: give click-by-click instructions,
 keep explanations simple, write Russian UI labels in guidance (the owner uses the Russian interface), and do the technical work yourself.
 Live site: https://dybysta.vercel.app
 
