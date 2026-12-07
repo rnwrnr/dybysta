@@ -79,7 +79,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       if (mode === "login") {
         const { error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        router.replace(params.get("next") || "/dashboard");
+        const next = params.get("next") || "/dashboard";
+        // Accounts with two-factor protection need the 6-digit code next.
+        const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+          router.replace(`/verify-2fa?next=${encodeURIComponent(next)}`);
+          return;
+        }
+        router.replace(next);
         router.refresh();
       } else {
         const { data, error } = await sb.auth.signUp({

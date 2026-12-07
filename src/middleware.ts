@@ -24,6 +24,7 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isApp = APP_ROUTES.some((r) => path === r || path.startsWith(r + "/"));
   const isAuthPage = path === "/login" || path === "/signup";
+  const isVerify = path === "/verify-2fa";
 
   if (!data.user && isApp) {
     const url = request.nextUrl.clone();
@@ -31,6 +32,31 @@ export async function middleware(request: NextRequest) {
     url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }
+  if (!data.user && isVerify) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
+  // Two-factor: signed in with password only, but the account has 2FA on → ask for the code first.
+  if (data.user && (isApp || isAuthPage || isVerify)) {
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const needsCode = aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2";
+    if (needsCode && !isVerify) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/verify-2fa";
+      url.search = isApp ? `?next=${encodeURIComponent(path)}` : "";
+      return NextResponse.redirect(url);
+    }
+    if (!needsCode && isVerify) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
   if (data.user && isAuthPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";

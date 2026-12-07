@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { CATEGORY_COLORS, COLOR_OPTIONS, PageHeader } from "@/components/items/meta";
+import { TwoFactorSettings } from "@/components/settings/two-factor";
 import { resetDemoData } from "@/lib/data/demo-backend";
 import { useData } from "@/lib/data/store";
 import type { UserPreferences } from "@/lib/types";
@@ -156,6 +157,7 @@ export default function SettingsPage() {
       <nav className="mb-6 flex flex-wrap gap-1.5 text-[13.5px]">
         {[
           ["profile", t("Profile")],
+          ...(mode === "supabase" ? [["security", t("Security")]] : []),
           ["language", t("Language")],
           ["notifications", t("Notifications")],
           ["privacy", t("AI & privacy")],
@@ -195,6 +197,12 @@ export default function SettingsPage() {
             </Row>
           )}
         </Section>
+
+        {mode === "supabase" && (
+          <Section id="security" icon={Lock} title={t("Security")}>
+            <TwoFactorSettings />
+          </Section>
+        )}
 
         <Section id="language" icon={Globe} title={t("Language")} description={t("Interface, voice recognition and AI response language.")}>
           <Row title={t("Interface language")} description={t("Menus, buttons and labels.")}>

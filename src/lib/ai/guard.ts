@@ -18,6 +18,9 @@ export async function guardAiRequest(req: Request): Promise<NextResponse | null>
     const sb = await getSupabaseServer();
     const { data } = await sb.auth.getUser();
     if (!data.user) return NextResponse.json({ error: translate(reqLang(req), "Please sign in to use AI features.") }, { status: 401 });
+    const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2")
+      return NextResponse.json({ error: translate(reqLang(req), "Please enter your two-factor code first.") }, { status: 401 });
     key = data.user.id;
   }
   const now = Date.now();

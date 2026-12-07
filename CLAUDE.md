@@ -21,7 +21,8 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 - `src/hooks/use-voice-input.ts` — records audio → `/api/ai/transcribe` when an AI key exists, else browser speech recognition.
 - `src/lib/i18n/` — translations keyed by English text; Russian in `ru.ts`. Components use `const { t } = useT()`. Add a Russian entry for every new UI string.
 - Subscriptions: `supabase/migrations/0005_subscriptions.sql` (tables + SECURITY DEFINER functions `my_plan`, `consume_ai_action`, `ai_quota_ok`, `submit_payment_request`, `admin_*`; tables have RLS with no policies). Client: `src/components/app/plan.tsx` (`usePlan`, Upgrade dialog), pages `/pricing` and `/admin`. Limit enforced in `src/lib/ai/guard.ts` (`checkAiQuota`) for `/api/ai/agent` (consume) and `/api/ai/transcribe` (check). SQL is tested locally with Postgres 16 + a stub `auth` schema.
-- `supabase/setup.sql` — whole database in one file (= migrations 0001–0005). New schema changes: add `0006_...sql` AND update `setup.sql`. Newer Supabase projects need explicit GRANTs (see 0004) — include grants for any new table.
+- Two-factor (TOTP via Supabase MFA): `0006_two_factor.sql` adds `dyb_aal_ok()` + RESTRICTIVE RLS on all user tables (2FA users need an aal2 session); `is_admin()` and `delete_my_account()` also require it. UI: `src/components/settings/two-factor.tsx` (Settings → Security, `/verify-2fa`), redirects in `src/middleware.ts` and `auth-form.tsx`, AI guard checks AAL. Recovery SQL in DEPLOY.md.
+- `supabase/setup.sql` — whole database in one file (= migrations 0001–0006). New schema changes: add `0007_...sql` AND update `setup.sql`. Newer Supabase projects need explicit GRANTs (see 0004) — include grants for any new table.
 - `DEPLOY.md` — launch steps for the owner.
 
 ## Deployment (live)

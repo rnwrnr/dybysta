@@ -40,7 +40,14 @@ Skip this for a pure demo: without Supabase every visitor gets a private demo st
 4. Customers: **Premium** → **Get Premium** → transfer via Kaspi → **I've paid**. You: **Admin** → check Kaspi → **Approve**.
 5. Free Premium (teacher, testers): **Admin** → **Give Premium for free** → their email → 2 months (covers the course until the end of January).
 
-## 6. Accepting customers today
+## 6. Two-factor protection (optional for users, recommended for admins)
+1. Run `supabase/migrations/0006_two_factor.sql` in **SQL Editor** (once).
+2. Check **Supabase → Authentication → Multi-Factor** (or **Sign In / Providers → Multi-Factor**): "TOTP / Authenticator app" must be enabled (it is by default).
+3. Users turn it on in **Settings → Security**.
+4. **Someone lost their phone?** Run this (with their email) to remove their 2FA so they can sign in with just the password:
+   `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'their@email.com');`
+
+## 7. Accepting customers today
 - **Sign-ups**: with Supabase configured, anyone can create an account on the live site.
 - **Payments**: the app has no built-in payments yet. For launch day, the simplest option in Kazakhstan is a Kaspi QR / Kaspi Pay link or a Google Form for preorders, then giving access manually. Proper subscriptions (Kaspi Pay / CloudPayments / Stripe) can be added next.
 - **Costs**: OpenAI usage for a typical user is a few cents per day. Set a monthly spending limit in OpenAI → Billing → Limits.
