@@ -39,5 +39,6 @@ export async function POST(req: Request) {
       last = shortError(e);
     }
   }
-  return NextResponse.json({ error: `Transcription failed. Please try again. (${last})` }, { status: 502 });
+  // e.g. the AI credit ran out or the provider is down: the browser switches to simplified voice input.
+  return NextResponse.json({ error: `Transcription failed. Please try again. (${last})`, code: "ai_unavailable" }, { status: 503 });
 }

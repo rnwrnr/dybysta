@@ -812,4 +812,5 @@ export const RU: Record<string, string | string[]> = {
   "Hello! This is DYBYSTA. Payment for Premium ({amount}) — Kaspi details: ": "Здравствуйте! Это DYBYSTA. Оплата Премиума ({amount}) — реквизиты Kaspi: ",
   "Write on {app}": "Написать в {app}",
   "Send the person your Kaspi details privately (button «Write on WhatsApp/Telegram»). When the money appears in your Kaspi history, press «Approve» — Premium is extended by 30 days.": "Отправьте человеку реквизиты Kaspi лично (кнопка «Написать в WhatsApp/Telegram»). Когда деньги появятся в истории Kaspi, нажмите «Подтвердить» — Премиум продлится на 30 дней.",
+  "The AI voice service is unavailable, so voice switched to simplified mode. Tap the microphone and speak again.": "ИИ-распознавание голоса недоступно, поэтому голос переключился на упрощённый режим. Нажмите на микрофон и скажите ещё раз.",
 };

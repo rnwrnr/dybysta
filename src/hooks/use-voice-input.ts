@@ -14,11 +14,21 @@ export type VoiceState = "idle" | "listening" | "transcribing";
  * - Without: uses the browser's speech recognition in the chosen language.
  * `onText` receives the final text once the user stops speaking.
  */
+const FALLBACK_KEY = "dybysta:voice-simplified-until";
+const FALLBACK_MINUTES = 15;
+
 export function useVoiceInput(onText: (text: string) => void) {
   const { ai, preferences } = useData();
   const { t } = useT();
   const lang = (preferences.voice_language ?? "en-US") as VoiceLanguage;
-  const serverMode = ai.configured;
+  // When the AI voice service fails (e.g. the AI credit ran out), use the browser's own
+  // speech recognition for a while instead ("simplified mode"), then try the AI again.
+  const [aiVoiceDown, setAiVoiceDown] = React.useState(false);
+  React.useEffect(() => {
+    const until = Number(sessionStorage.getItem(FALLBACK_KEY) ?? 0);
+    if (until > Date.now()) setAiVoiceDown(true);
+  }, []);
+  const serverMode = ai.configured && !aiVoiceDown;
   const onTextRef = React.useRef(onText);
   onTextRef.current = onText;
 
@@ -89,6 +99,12 @@ export function useVoiceInput(onText: (text: string) => void) {
           window.dispatchEvent(new CustomEvent("dybysta:limit-reached"));
           return;
         }
+        if (res.status === 503 || json.code === "ai_unavailable") {
+          sessionStorage.setItem(FALLBACK_KEY, String(Date.now() + FALLBACK_MINUTES * 60_000));
+          setAiVoiceDown(true);
+          setError(t("The AI voice service is unavailable, so voice switched to simplified mode. Tap the microphone and speak again."));
+          return;
+        }
         if (!res.ok) throw new Error(json.error ?? "Transcription failed");
         if (json.text) onTextRef.current(json.text);
         else setError(t("I didn't hear anything — try again a bit closer to the mic."));
@@ -157,8 +173,12 @@ export function useVoiceInput(onText: (text: string) => void) {
     interim: [buffer.current, speech.interim].filter(Boolean).join(" "),
     level: speech.listening ? 0.5 : 0,
     seconds: 0,
-    error: speech.error,
-    clearError: speech.clearError,
+    // Also show the server-side message (e.g. "switched to simplified mode") after falling back.
+    error: error ?? speech.error,
+    clearError: () => {
+      setError(null);
+      speech.clearError();
+    },
     start: speech.start,
     stop: speech.stop,
     toggle: () => (speech.listening ? speech.stop() : speech.start()),
