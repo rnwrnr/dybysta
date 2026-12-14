@@ -30,9 +30,8 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 
 ## Deployment (live)
 - GitHub: `rnwrnr/dybysta` (private), branch `main`. Vercel auto-deploys every push to `main`.
-- Vercel env vars currently use **Groq** (free) through the OpenAI SDK:
-  `OPENAI_API_KEY=gsk_...`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_MODEL=openai/gpt-oss-120b`, `OPENAI_TRANSCRIBE_MODEL=whisper-large-v3`,
-  plus `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- **Since Dec 14 2026 the live site uses OpenAI** (verified: `/api/ai/status?check=1` → working_model `gpt-4o-mini`): `OPENAI_API_KEY=sk-...` (key expires after 90 days, ~mid-March 2027; per-key hard limit $10/month), `OPENAI_MODEL=gpt-4o-mini`, `OPENAI_TRANSCRIBE_MODEL=gpt-4o-mini-transcribe`, no `OPENAI_BASE_URL`; $10 prepaid, auto-reload OFF. Plus `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+  Previously Groq (free): `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_MODEL=openai/gpt-oss-120b`, `OPENAI_TRANSCRIBE_MODEL=whisper-large-v3` — can switch back the same way.
   To switch to OpenAI: set `OPENAI_API_KEY=sk-...`, delete `OPENAI_BASE_URL`, `OPENAI_MODEL=gpt-4o-mini`, `OPENAI_TRANSCRIBE_MODEL=gpt-4o-mini-transcribe` (cheapest; `gpt-4o-transcribe` if voice quality matters), then Redeploy. **Dec 14 2026: owner decided to switch to OpenAI with $10 prepaid credit, no auto-recharge** — when the credit runs out everything falls back to «Упрощённый режим» (agent/overview offline parser; voice → browser speech for 15 min, see `use-voice-input.ts`).
 - Supabase: Site URL + Redirect URLs (`/auth/callback` and `/**`) must point to the Vercel domain. "Confirm email" was turned off for launch.
 
@@ -42,7 +41,7 @@ Next.js 15 (App Router) + TypeScript + Tailwind v4 + shadcn/ui-style components 
 - Never commit secrets. `.env.local` is git-ignored.
 
 ## Current state (Dec 2026)
-- Live and working: sign-up/sign-in (Supabase), AI via Groq `openai/gpt-oss-120b` (check: `/api/ai/status?check=1` while signed in), voice, notes/tasks, Premium page, Admin page, Vercel Web Analytics (enabled in Vercel).
+- Live and working: sign-up/sign-in (Supabase), AI via OpenAI `gpt-4o-mini` (since Dec 14; before: Groq) (check: `/api/ai/status?check=1` while signed in), voice, notes/tasks, Premium page, Admin page, Vercel Web Analytics (enabled in Vercel).
 - Database steps the owner ran: `setup.sql` (0001–0003), grants (0004), subscriptions (0005) + their admin email + free limit 60. **Asked to run 0006 (2FA) and 0007 (help/contact) — confirm before assuming.** The partner may be added as a second admin (`insert into public.app_admins ...`).
 - Teacher gets Premium for free via Admin → «Выдать Премиум бесплатно» (1–3 months) or the bulk SQL `select email, public.dyb_extend_premium(id, 60, 'free premium') from auth.users where lower(email) in (...)`.
 - Past live-site bugs fixed: Supabase URL normalization, missing GRANTs (0004), empty note content NOT NULL, Groq model retirement (fallback chain in `src/lib/ai/openai.ts`), reasoning-model empty answers in the daily overview.
